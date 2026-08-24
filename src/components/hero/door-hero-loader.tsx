@@ -1,7 +1,7 @@
 "use client";
 
-import { Music2 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { BrandMark } from "@/components/brand-mark";
 
 export function DoorHeroLoader({
   brandName,
@@ -30,13 +30,13 @@ export function DoorHeroLoader({
         if (event.target !== event.currentTarget) return;
         if (ready) setMounted(false);
       }}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#1a0a08] transition-opacity duration-150 ease-out motion-reduce:duration-0 ${
-        ready ? "pointer-events-none opacity-0" : "opacity-100"
+      className={`pointer-events-none fixed inset-0 z-[100] flex items-center justify-center bg-primary transition-opacity duration-150 ease-out motion-reduce:duration-0 ${
+        ready ? "opacity-0" : "opacity-100"
       }`}
     >
       <div className="flex w-52 flex-col items-center text-[#b5b38a]">
         <div className="flex items-center gap-3">
-          <Music2 className="size-5" strokeWidth={1.7} />
+          <BrandMark className="h-8 w-5" />
           <span className="font-display text-2xl">{brandName}</span>
         </div>
         <div className="mt-5 h-px w-full overflow-hidden bg-[#b5b38a]/20">

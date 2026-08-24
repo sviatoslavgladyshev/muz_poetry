@@ -16,7 +16,7 @@ export async function Afisha({ locale }: { locale: AppLocale }) {
           </p>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl italic text-primary sm:text-4xl md:text-5xl">
+          <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl text-primary sm:text-4xl md:text-5xl">
             {t("heading")}
           </h2>
         </Reveal>
@@ -28,7 +28,7 @@ export async function Afisha({ locale }: { locale: AppLocale }) {
 
         <Reveal delay={180}>
           <div className="mx-auto mt-12 max-w-2xl border border-border bg-secondary/50 px-8 py-12 text-center md:px-12 md:py-14">
-            <p className="font-display text-2xl italic text-primary sm:text-3xl">
+            <p className="font-display text-2xl text-primary sm:text-3xl">
               {t("comingSoonTitle")}
             </p>
             <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-foreground/70">

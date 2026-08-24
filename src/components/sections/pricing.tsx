@@ -1,10 +1,12 @@
 "use client";
 
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import {
   ArrowRight,
   CalendarRange,
   Check,
+  Clock3,
   Gift,
   Music2,
   Sparkles,
@@ -26,7 +28,68 @@ import {
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 
+type PricingAudience = "children" | "adults";
+
+const PricingAudienceContext = createContext<{
+  audience: PricingAudience;
+  setAudience: (audience: PricingAudience) => void;
+}>({ audience: "children", setAudience: () => undefined });
+
+function PricingAudienceProvider({ children }: { children: ReactNode }) {
+  const [audience, setAudience] = useState<PricingAudience>("children");
+
+  return (
+    <PricingAudienceContext.Provider value={{ audience, setAudience }}>
+      {children}
+    </PricingAudienceContext.Provider>
+  );
+}
+
+function PricingAudienceControls({
+  className = "",
+  align = "center",
+}: {
+  className?: string;
+  align?: "start" | "center";
+}) {
+  const { audience, setAudience } = useContext(PricingAudienceContext);
+
+  return (
+    <div className={`flex flex-wrap items-center gap-4 ${align === "start" ? "justify-start" : "justify-center"} bg-candle px-5 py-5 ${className}`}>
+      <div className="inline-flex gap-5 border-b border-primary/15" role="group" aria-label="Выбор цен">
+        {(["children", "adults"] as const).map((value) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={audience === value}
+            onClick={() => setAudience(value)}
+            className={`relative -mb-px px-1 py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:transition-transform ${
+              audience === value
+                ? "text-primary after:scale-x-100 after:bg-primary"
+                : "text-foreground/55 after:scale-x-0 after:bg-primary hover:text-primary"
+            }`}
+          >
+            {value === "children" ? "Дети" : "Взрослые"}
+          </button>
+        ))}
+      </div>
+      <div className="flex items-center gap-2.5 border-l-2 border-leaf py-1 pl-3 text-primary">
+        <Clock3 className="h-4 w-4 shrink-0 text-leaf" />
+        <p className="text-sm font-semibold">Длительность занятий — 60 минут</p>
+      </div>
+    </div>
+  );
+}
+
 export function Pricing({ locale }: { locale: AppLocale }) {
+  return (
+    <PricingAudienceProvider>
+      <PricingContent locale={locale} />
+    </PricingAudienceProvider>
+  );
+}
+
+function PricingContent({ locale }: { locale: AppLocale }) {
   const t = useTranslations("pricing");
   const previewItems = pricingPreviewItemIds
     .map((id) => getPricingItem(id, locale))
@@ -41,7 +104,7 @@ export function Pricing({ locale }: { locale: AppLocale }) {
           </p>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl italic leading-[1.05] text-primary sm:text-4xl md:text-5xl">
+          <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl leading-[1.05] text-primary sm:text-4xl md:text-5xl">
             {t("heading")}
           </h2>
         </Reveal>
@@ -52,13 +115,16 @@ export function Pricing({ locale }: { locale: AppLocale }) {
         </Reveal>
 
         <Reveal delay={140}>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            {pricingStats[locale].map((stat) => (
-              <div key={stat.label} className="text-center">
-                <span className="font-display text-2xl text-primary">{stat.value}</span>
-                <span className="ml-2 text-xs text-foreground/60">{stat.label}</span>
-              </div>
-            ))}
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-5">
+            <PricingAudienceControls align="start" className="bg-transparent p-0" />
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+              {pricingStats[locale].map((stat) => (
+                <div key={stat.label} className="text-left">
+                  <span className="font-display text-2xl text-primary">{stat.value}</span>
+                  <span className="ml-2 text-xs text-foreground/60">{stat.label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </Reveal>
 
@@ -72,7 +138,7 @@ export function Pricing({ locale }: { locale: AppLocale }) {
 
         <Reveal delay={160}>
           <div className="mt-12 flex flex-col items-center justify-center gap-5 border-t border-border pt-8 text-center sm:flex-row sm:justify-between sm:text-left">
-            <p className="max-w-2xl text-sm leading-relaxed text-foreground/65">
+            <p className="max-w-2xl text-base leading-relaxed text-foreground/80">
               {t("previewNote")}
             </p>
             <Button
@@ -92,6 +158,14 @@ export function Pricing({ locale }: { locale: AppLocale }) {
 }
 
 export function PricingPageContent({ locale }: { locale: AppLocale }) {
+  return (
+    <PricingAudienceProvider>
+      <PricingPageInner locale={locale} />
+    </PricingAudienceProvider>
+  );
+}
+
+function PricingPageInner({ locale }: { locale: AppLocale }) {
   const t = useTranslations("pricing");
   const sections = pricingSections[locale];
   const startItems = getSectionItems(sections, "start", "single");
@@ -99,7 +173,7 @@ export function PricingPageContent({ locale }: { locale: AppLocale }) {
   const groupSection = getSection(sections, "groups");
   const monthSection = getSection(sections, "club-1-month");
   const quarterSection = getSection(sections, "club-3-months");
-  const recommendedItems = ["group-4", "individual-8", "club-month-individual-8"]
+  const recommendedItems = ["group-4", "individual-8", "club-month"]
     .map((id) => getPricingItem(id, locale))
     .filter((item): item is PriceItem => Boolean(item));
 
@@ -115,7 +189,7 @@ export function PricingPageContent({ locale }: { locale: AppLocale }) {
                 </p>
               </Reveal>
               <Reveal delay={60}>
-                <h1 className="mt-4 max-w-3xl font-display text-4xl italic leading-[1.02] text-candle sm:text-5xl md:text-6xl">
+                <h1 className="mt-4 max-w-3xl font-display text-4xl leading-[1.02] text-candle sm:text-5xl md:text-6xl">
                   {t("pageHeading")}
                 </h1>
               </Reveal>
@@ -196,6 +270,8 @@ export function PricingPageContent({ locale }: { locale: AppLocale }) {
         ]}
       />
 
+      <PricingAudienceControls />
+
       <section id="recommended" className="scroll-mt-20 border-b border-border bg-secondary/45 py-8 md:py-12">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <Reveal>
@@ -206,7 +282,7 @@ export function PricingPageContent({ locale }: { locale: AppLocale }) {
               <h2 className="mt-3 font-display text-4xl leading-tight text-primary md:text-5xl">
                 {t("recommendedHeading")}
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-foreground/65">
+              <p className="mt-4 text-lg leading-relaxed text-foreground/80">
                 {t("recommendedIntro")}
               </p>
             </div>
@@ -242,7 +318,7 @@ export function PricingPageContent({ locale }: { locale: AppLocale }) {
             <h2 className="mt-3 font-display text-4xl leading-tight text-primary md:text-5xl">
               {t("catalogHeading")}
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-foreground/65">
+            <p className="mt-4 text-lg leading-relaxed text-foreground/80">
               {t("catalogIntro")}
             </p>
           </div>
@@ -337,17 +413,20 @@ function CompactPriceCard({ item }: { item: PriceItem }) {
           {item.benefitLabel}
         </p>
       </div>
-      {item.badge && (
-        <Badge className="absolute top-5 right-4 h-auto rounded-[4px] bg-accent px-2.5 py-1 text-accent-foreground hover:bg-accent md:top-6 md:right-5">
-          {item.badge}
-        </Badge>
-      )}
+      <AudienceBadge
+        item={item}
+        className="absolute top-5 right-4 h-auto rounded-[4px] bg-accent px-2.5 py-1 text-accent-foreground hover:bg-accent md:top-6 md:right-5"
+      />
       <p className={`mt-5 font-display text-3xl leading-snug ${item.featured ? "text-candle" : "text-primary"}`}>
         {item.benefit}
       </p>
       <h3 className={`mt-5 text-sm font-semibold leading-relaxed ${item.featured ? "text-primary-foreground/85" : "text-foreground/80"}`}>
         {item.title}
       </h3>
+      <AudienceDescription
+        item={item}
+        className={`mt-3 text-sm ${item.featured ? "text-primary-foreground/80" : "text-foreground/80"}`}
+      />
       <PriceLine item={item} className="mt-auto pt-6" compact dark={item.featured} />
     </Card>
   );
@@ -378,28 +457,24 @@ function RecommendedCard({
           {eyebrow}
         </p>
       </div>
-      {item.badge && (
-        <Badge
-          className={`absolute top-5 right-4 h-auto rounded-[4px] px-2.5 py-1 md:top-6 md:right-5 ${
+      <AudienceBadge
+        item={item}
+        className={`absolute top-5 right-4 h-auto rounded-[4px] px-2.5 py-1 md:top-6 md:right-5 ${
             featured
               ? "bg-accent text-accent-foreground hover:bg-accent"
               : "bg-primary text-primary-foreground hover:bg-primary"
           }`}
-        >
-          {item.badge}
-        </Badge>
-      )}
+      />
       <h3 className={`mt-3 text-lg font-semibold ${featured ? "text-candle" : "text-primary"}`}>
         {item.title}
       </h3>
       <p className={`mt-8 font-display text-4xl leading-[1.05] ${featured ? "text-candle" : "text-primary"}`}>
         {item.benefit}
       </p>
-      {item.description && (
-        <p className={`mt-4 text-sm leading-relaxed ${featured ? "text-primary-foreground/70" : "text-foreground/65"}`}>
-          {item.description}
-        </p>
-      )}
+      <AudienceDescription
+        item={item}
+        className={`mt-4 text-sm ${featured ? "text-primary-foreground/80" : "text-foreground/80"}`}
+      />
       <PriceLine item={item} className="mt-auto pt-8" compact dark={featured} />
       <Button
         render={<SectionLink href="/#kontakty" />}
@@ -467,9 +542,9 @@ function SectionLead({
         {icon}
       </div>
       <p className="mt-5 text-sm font-semibold uppercase tracking-[0.25em] text-leaf">{eyebrow}</p>
-      <h2 className="mt-2 font-display text-3xl italic leading-tight text-primary">{title}</h2>
+      <h2 className="mt-2 font-display text-3xl leading-tight text-primary">{title}</h2>
       {description && (
-        <p className="mt-4 text-sm leading-relaxed text-foreground/60">{description}</p>
+        <p className="mt-4 text-base font-medium leading-relaxed text-foreground/85">{description}</p>
       )}
     </Reveal>
   );
@@ -489,7 +564,7 @@ function OfferCollection({
       <Reveal>
         <div className="mb-4 flex items-center gap-3 border-b border-border pb-3">
           {icon && <span className="text-leaf [&_svg]:h-4 [&_svg]:w-4">{icon}</span>}
-          <h3 className="font-display text-2xl italic text-primary">{section.title}</h3>
+          <h3 className="font-display text-2xl text-primary">{section.title}</h3>
         </div>
       </Reveal>
       <div className="grid gap-4 md:grid-cols-2">
@@ -517,24 +592,21 @@ function CatalogOffer({ item, cta }: { item: PriceItem; cta: string }) {
           {item.benefitLabel}
         </p>
       </div>
-      {item.badge && (
-        <Badge className="absolute top-5 right-4 h-auto rounded-[4px] bg-primary px-2.5 py-1 text-primary-foreground hover:bg-primary md:top-6 md:right-5">
-          {item.badge}
-        </Badge>
-      )}
+      <AudienceBadge
+        item={item}
+        className="absolute top-5 right-4 h-auto rounded-[4px] bg-primary px-2.5 py-1 text-primary-foreground hover:bg-primary md:top-6 md:right-5"
+      />
 
       <h3 className="mt-5 text-base font-semibold text-primary">{item.title}</h3>
       <p className="mt-2 font-display text-3xl leading-snug text-primary">
         {item.benefit}
       </p>
-      {item.description && (
-        <p className="mt-3 text-sm leading-relaxed text-foreground/65">{item.description}</p>
-      )}
+      <AudienceDescription item={item} className="mt-3 text-sm text-foreground/80" />
 
       {item.details && (
         <ul className="mt-5 space-y-2.5">
           {item.details.map((detail) => (
-            <li key={detail} className="flex items-start gap-2 text-xs leading-relaxed text-foreground/65">
+            <li key={detail} className="flex items-start gap-2 text-xs leading-relaxed text-foreground/80">
               <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-leaf" />
               <span>{detail}</span>
             </li>
@@ -597,17 +669,64 @@ function PriceLine({
   compact?: boolean;
   dark?: boolean;
 }) {
+  const { audience } = useContext(PricingAudienceContext);
+  const price = audience === "adults" && item.alternatePrice ? item.alternatePrice : item.price;
+
   return (
     <div className={className}>
+      <PriceValue price={price} unit={item.unit} compact={compact} dark={dark} />
+    </div>
+  );
+}
+
+function AudienceDescription({ item, className }: { item: PriceItem; className: string }) {
+  const { audience } = useContext(PricingAudienceContext);
+  const description =
+    audience === "adults" && item.alternateDescription
+      ? item.alternateDescription
+      : item.description;
+
+  if (!description) return null;
+
+  return <p className={`${className} leading-relaxed`}>{description}</p>;
+}
+
+function AudienceBadge({ item, className }: { item: PriceItem; className: string }) {
+  const { audience } = useContext(PricingAudienceContext);
+  const badge = audience === "adults" && item.alternateBadge ? item.alternateBadge : item.badge;
+
+  if (!badge) return null;
+
+  return <Badge className={className}>{badge}</Badge>;
+}
+
+function PriceValue({
+  price,
+  label,
+  unit,
+  compact,
+  dark,
+}: {
+  price: string;
+  label?: string;
+  unit?: string;
+  compact: boolean;
+  dark: boolean;
+}) {
+  return (
+    <div>
+      {label && (
+        <p className={`mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] ${dark ? "text-primary-foreground/55" : "text-foreground/45"}`}>
+          {label}
+        </p>
+      )}
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span
-          className={`${compact ? "text-xl" : "text-2xl"} font-medium ${dark ? "text-candle" : "text-primary"}`}
-        >
-          {item.price}
+        <span className={`${compact ? "text-xl" : "text-2xl"} font-medium ${dark ? "text-candle" : "text-primary"}`}>
+          {price}
         </span>
-        {item.unit && (
+        {unit && (
           <span className={`text-xs ${dark ? "text-primary-foreground/60" : "text-foreground/50"}`}>
-            / {item.unit}
+            / {unit}
           </span>
         )}
       </div>

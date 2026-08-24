@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Forum, Montserrat_Alternates } from "next/font/google";
+import { Forum, Roboto } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -11,13 +11,13 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import "./globals.css";
 
 const displayFont = Forum({
-  variable: "--font-display",
+  variable: "--font-forum",
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
   weight: "400",
 });
 
-const bodyFont = Montserrat_Alternates({
-  variable: "--font-body",
+const bodyFont = Roboto({
+  variable: "--font-roboto",
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
   weight: ["400", "500", "600", "700"],
 });

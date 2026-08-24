@@ -39,7 +39,7 @@ export async function Directions({ locale }: { locale: AppLocale }) {
                     </p>
                   </Reveal>
                   <Reveal delay={80}>
-                    <h2 className="mx-auto mt-3 mb-8 max-w-2xl text-center font-display text-3xl italic text-primary sm:text-4xl md:text-5xl">
+                    <h2 className="mx-auto mt-3 mb-8 max-w-2xl text-center font-display text-3xl text-primary sm:text-4xl md:text-5xl">
                       {t("heading")}
                     </h2>
                   </Reveal>
@@ -47,7 +47,7 @@ export async function Directions({ locale }: { locale: AppLocale }) {
               )}
 
               <Reveal>
-                <h3 className="mb-5 font-display text-2xl italic text-primary">
+                <h3 className="mb-5 font-display text-2xl text-primary">
                   {groupLabels[group]}
                 </h3>
               </Reveal>
@@ -63,11 +63,17 @@ export async function Directions({ locale }: { locale: AppLocale }) {
                             src={publicAssetPath(direction.image)}
                             alt={direction.title}
                             fill
-                            className="object-cover"
+                            className={
+                              direction.id === "guitar" || direction.id === "piano"
+                                ? "object-cover object-[center_60%]"
+                                : direction.id === "vocal-academic"
+                                  ? "object-cover object-[center_-12px]"
+                                  : "object-cover object-center"
+                            }
                           />
                         </div>
                         <CardContent className="flex flex-1 flex-col gap-2.5 p-5">
-                          <h4 className="font-display text-xl italic text-primary">
+                          <h4 className="font-display text-xl text-primary">
                             {direction.title}
                           </h4>
                           <p className="text-sm leading-snug text-foreground/75">

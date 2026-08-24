@@ -8,7 +8,8 @@ import {
   type MouseEvent,
 } from "react";
 import { useTranslations } from "next-intl";
-import { CalendarPlus, Info, MapPin, Menu, Music2 } from "lucide-react";
+import { CalendarPlus, Info, MapPin, Menu } from "lucide-react";
+import { BrandMark } from "@/components/brand-mark";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -117,8 +118,8 @@ export function Header({ locale }: { locale: AppLocale }) {
         }`}
       >
         <Link href="/" className="group flex h-full items-center gap-2 leading-none">
-          <Music2 className="h-5 w-5 text-primary transition-transform group-hover:-rotate-12" />
-          <span className="font-display text-xl italic leading-none tracking-tight text-primary">
+          <BrandMark className="h-7 w-4 text-primary transition-transform group-hover:-rotate-6" />
+          <span className="font-display text-xl leading-none tracking-tight text-primary">
             {t("brand")}
           </span>
         </Link>
@@ -223,7 +224,7 @@ export function Header({ locale }: { locale: AppLocale }) {
             </SheetTrigger>
             <SheetContent side="right" className="bg-cream">
               <SheetHeader>
-                <SheetTitle className="font-display text-2xl italic text-primary">
+                <SheetTitle className="font-display text-2xl text-primary">
                   {t("brand")}
                 </SheetTitle>
               </SheetHeader>

@@ -38,10 +38,10 @@
   },
   "teachers": {
     "eyebrow": "Наши мастера",
-    "heading": "Наставники, а не судьи",
+    "heading": "Свобода вместо критики",
     "credentialsLabel": "Образование:",
     "superpowerLabel": "Сверхсила:",
-    "routeLabel": "Любимый культурный маршрут:",
+    "routeLabel": "",
     "emptySlotLabel": "Скоро — новый мастер мастерской",
     "emptySlotHint": "Мастерская растёт — следите за афишей и соцсетями."
   },

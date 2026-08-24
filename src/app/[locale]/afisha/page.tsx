@@ -36,7 +36,7 @@ export default async function AfishaPage({
           </p>
         </Reveal>
         <Reveal delay={80}>
-          <h1 className="mx-auto mt-4 max-w-2xl text-center font-display text-4xl italic text-primary sm:text-5xl">
+          <h1 className="mx-auto mt-4 max-w-2xl text-center font-display text-4xl text-primary sm:text-5xl">
             {t("pageHeading")}
           </h1>
         </Reveal>
@@ -48,7 +48,7 @@ export default async function AfishaPage({
 
         <Reveal delay={180}>
           <div className="mx-auto mt-12 max-w-2xl border border-border bg-secondary/50 px-8 py-14 text-center md:px-12 md:py-16">
-            <p className="font-display text-2xl italic text-primary sm:text-3xl">
+            <p className="font-display text-2xl text-primary sm:text-3xl">
               {t("comingSoonTitle")}
             </p>
             <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-foreground/70">

@@ -1,9 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { easeInOutSine, range } from "./easing";
 import { applyMotion, createHeroMotion, type HeroMotion } from "./motion";
-import { DoorHeroLoader } from "./door-hero-loader";
 import { HeroCopyOverlay, type DoorHeroCopy } from "./hero-copy-overlay";
 import {
   NextSectionReveal,
@@ -61,8 +60,6 @@ export function DoorHeroSection({
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [photoReady, setPhotoReady] = useState(false);
-
   const scratchRef = useRef(createHeroMotion());
   const smoothRef = useRef(0);
   const rafRef = useRef(0);
@@ -105,13 +102,6 @@ export function DoorHeroSection({
     writeFromSmooth();
   }, [writeFromSmooth]);
 
-  const markPhotoReady = useCallback(() => setPhotoReady(true), []);
-
-  useEffect(() => {
-    const timeoutId = window.setTimeout(() => setPhotoReady(true), 2200);
-    return () => window.clearTimeout(timeoutId);
-  }, []);
-
   useEffect(() => {
     return () => {
       /*
@@ -127,15 +117,12 @@ export function DoorHeroSection({
   return (
     <section
       ref={trackRef}
-      className="door-hero relative bg-[#120609]"
+      className="door-hero relative bg-[radial-gradient(ellipse_at_center,#6a1f18_0%,#4c0000_58%,#343723_135%)]"
       aria-label={copy.brandName}
-      aria-busy={!photoReady}
     >
-      <DoorHeroLoader brandName={copy.brandName} ready={photoReady} />
-
       <div ref={stageRef} className="door-hero-stage overflow-hidden">
         <NextSectionReveal copy={nextSection} />
-        <PhotoDoors onReady={markPhotoReady} />
+        <PhotoDoors />
         <HeroCopyOverlay copy={copy} />
       </div>
     </section>

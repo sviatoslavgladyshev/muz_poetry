@@ -302,27 +302,27 @@ function DoorJamb() {
 }
 
 /**
- * Black surround filling the viewport outside the photograph. Lives inside the
+ * Brand-color surround filling the viewport outside the photograph. Lives inside the
  * transformed stage so it tracks the door as it scales.
  */
-function BlackSurround() {
+function BrandSurround() {
   return (
     <>
       {/* Overlap every seam by a pixel: butted edges leave a lit hairline. */}
       <div
-        className="absolute -left-[400%] w-[900%] bg-[#120609]"
+        className="absolute -left-[400%] w-[900%] bg-primary"
         style={{ top: "-400%", height: "calc(400% + 1px)" }}
       />
       <div
-        className="absolute -left-[400%] h-[400%] w-[900%] bg-[#120609]"
+        className="absolute -left-[400%] h-[400%] w-[900%] bg-primary"
         style={{ top: "calc(100% - 1px)" }}
       />
       <div
-        className="absolute top-0 -left-[400%] h-full bg-[#120609]"
+        className="absolute top-0 -left-[400%] h-full bg-primary"
         style={{ width: "calc(400% + 1px)" }}
       />
       <div
-        className="absolute top-0 h-full w-[400%] bg-[#120609]"
+        className="absolute top-0 h-full w-[400%] bg-primary"
         style={{ left: "calc(100% - 1px)" }}
       />
 
@@ -332,19 +332,19 @@ function BlackSurround() {
         the stage shows through the silhouette. The opening stays clear on purpose.
       */}
       <div
-        className="absolute inset-x-0 top-0 bg-[#120609]"
+        className="absolute inset-x-0 top-0 bg-primary"
         style={{ height: `calc(${pct(LEAF_TOP, IMAGE_H)} + 1px)` }}
       />
       <div
-        className="absolute inset-x-0 bottom-0 bg-[#120609]"
+        className="absolute inset-x-0 bottom-0 bg-primary"
         style={{ height: `calc(${pct(LEAF_FOOT, IMAGE_H)} + 1px)` }}
       />
       <div
-        className="absolute top-0 left-0 h-full bg-[#120609]"
+        className="absolute top-0 left-0 h-full bg-primary"
         style={{ width: `calc(${pct(LEFT_X, IMAGE_W)} + 1px)` }}
       />
       <div
-        className="absolute top-0 right-0 h-full bg-[#120609]"
+        className="absolute top-0 right-0 h-full bg-primary"
         style={{ width: `calc(${pct(RIGHT_EDGE, IMAGE_W)} + 1px)` }}
       />
     </>
@@ -361,7 +361,7 @@ function OpeningSeal() {
   return (
     <>
       <div
-        className="absolute bg-[#120609]"
+        className="absolute bg-primary"
         style={{
           left: pct(LEFT_X - bleed, IMAGE_W),
           top: pct(LEAF_TOP - bleed, IMAGE_H),
@@ -378,14 +378,14 @@ function OpeningSeal() {
           top: pct(LEAF_TOP - bleed, IMAGE_H),
           width: pct(LEFT_W + RIGHT_W + bleed * 2, IMAGE_W),
           height: pct(LEAF_HEIGHT + bleed * 2, IMAGE_H),
-          boxShadow: "inset 0 0 0 3px #120609",
+          boxShadow: "inset 0 0 0 3px #4c0000",
         }}
       />
     </>
   );
 }
 
-export function PhotoDoors({ onReady }: { onReady: () => void }) {
+export function PhotoDoors() {
   const openingCenterX = ((LEFT_X + RIGHT_END) / 2 / IMAGE_W) * 100;
   const openingCenterY = ((LEAF_TOP + LEAF_HEIGHT / 2) / IMAGE_H) * 100;
 
@@ -401,8 +401,6 @@ export function PhotoDoors({ onReady }: { onReady: () => void }) {
         width={IMAGE_W}
         height={IMAGE_H}
         priority
-        onLoad={onReady}
-        onError={onReady}
         className="pointer-events-none absolute h-px w-px opacity-0"
       />
 
@@ -427,7 +425,7 @@ export function PhotoDoors({ onReady }: { onReady: () => void }) {
               Everything except the clear opening is painted here, so the About
               section underneath shows through the doorway and nowhere else.
             */}
-            <BlackSurround />
+            <BrandSurround />
 
             <PhotoCrop
               left="0"

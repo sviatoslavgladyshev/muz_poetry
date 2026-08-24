@@ -7,7 +7,7 @@ export function DoorReferenceFacade({ onReady }: { onReady: () => void }) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden bg-[#120609] opacity-[var(--hero-reference-opacity,1)] transition-opacity duration-150 ease-linear"
+      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden bg-primary opacity-[var(--hero-reference-opacity,1)] transition-opacity duration-150 ease-linear"
     >
       <Image
         src={publicAssetPath("/images/historic-door.webp")}

@@ -8,7 +8,7 @@
  */
 export function DoorHeroFallback({ animated = true }: { animated?: boolean }) {
   return (
-    <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[#120609]">
+    <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_center,#6a1f18_0%,#4c0000_62%,#343723_140%)]">
       {/* Atmospheric light pooling around the doorway. */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(227,199,137,0.14),transparent_62%)]" />
 

@@ -50,7 +50,7 @@ export async function EventCard({
             {event.time}
           </span>
         </div>
-        <h3 className="font-display text-xl italic text-primary">{event.title}</h3>
+        <h3 className="font-display text-xl text-primary">{event.title}</h3>
         <p className="flex-1 text-sm leading-relaxed text-foreground/75">{event.description}</p>
         <Button
           render={<SectionLink href="/#kontakty" />}

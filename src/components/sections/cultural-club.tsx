@@ -1,21 +1,15 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Ticket, Sparkle } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Reveal } from "@/components/reveal";
-import { clubIntro, clubOfferings, type ClubOffering } from "@/content/club";
+import { clubStory } from "@/content/club";
 import { siteConfig } from "@/content/site";
 import type { AppLocale } from "@/i18n/routing";
-
-const icons: Record<ClubOffering["icon"], React.ComponentType<{ className?: string }>> = {
-  ticket: Ticket,
-  sparkle: Sparkle,
-};
 
 export async function CulturalClub({ locale }: { locale: AppLocale }) {
   const t = await getTranslations({ locale, namespace: "club" });
 
   return (
-    <section id="klub" className="scroll-mt-24 bg-primary py-12 text-primary-foreground md:py-16">
+    <section id="klub" className="scroll-mt-24 bg-juniper py-12 text-primary-foreground md:py-16">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
           <p className="text-center text-sm font-semibold uppercase tracking-[0.25em] text-leaf">
@@ -23,36 +17,42 @@ export async function CulturalClub({ locale }: { locale: AppLocale }) {
           </p>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl italic sm:text-4xl md:text-5xl">
+          <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl sm:text-4xl md:text-5xl">
             {t("heading")}
           </h2>
         </Reveal>
-        <Reveal delay={140}>
-          <p className="mx-auto mt-6 max-w-xl text-center text-lg text-primary-foreground/80">
-            {clubIntro[locale]}
-          </p>
-        </Reveal>
+        <div className="mt-10 grid items-start gap-9 md:mt-14 md:grid-cols-[1.08fr_0.92fr] md:gap-10 lg:gap-14">
+          <Reveal delay={140} className="order-2 md:order-1">
+            <div className="space-y-5 text-left text-base leading-relaxed text-primary-foreground/82 md:text-lg">
+              {clubStory[locale].map((paragraph, index) => (
+                <p
+                  key={paragraph}
+                  className={index === clubStory[locale].length - 1 ? "font-medium text-leaf" : ""}
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </Reveal>
 
-        <div className="mt-16 grid gap-6 md:grid-cols-2">
-          {clubOfferings[locale].map((offering, i) => {
-            const Icon = icons[offering.icon];
-            return (
-              <Reveal key={offering.title} delay={i * 120} className="h-full">
-                <Card className="flex h-full flex-col gap-0 rounded-[8px] border border-candle/15 bg-candle/5 py-0 text-primary-foreground ring-0 backdrop-blur-sm transition-shadow hover:shadow-lg">
-                  <CardContent className="flex h-full flex-col p-8 md:p-9">
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-leaf/20">
-                    <Icon className="h-6 w-6 text-leaf" />
-                  </div>
-                  <h3 className="font-display text-2xl italic">{offering.title}</h3>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-primary-foreground/80">
-                    {offering.description}
-                  </p>
-                  <p className="mt-6 text-sm font-medium text-leaf">{offering.forWhom}</p>
-                  </CardContent>
-                </Card>
-              </Reveal>
-            );
-          })}
+          <Reveal delay={220} className="order-1 md:order-2">
+            <div className="relative mx-auto mt-4 w-full max-w-[22rem] rotate-[1.8deg] pt-3">
+              <span
+                aria-hidden="true"
+                className="absolute top-0 left-1/2 z-10 h-8 w-28 -translate-x-1/2 -rotate-[2deg] bg-[#d8c99f]/80 shadow-sm backdrop-blur-[1px]"
+              />
+              <div className="overflow-hidden rounded-[3px] shadow-xl">
+                <Image
+                  src="/images/cultural-club-vinyl.jpeg"
+                  alt="Участница культурного клуба слушает виниловую пластинку"
+                  width={1065}
+                  height={1600}
+                  sizes="(max-width: 1023px) 100vw, 42vw"
+                  className="h-auto w-full object-cover"
+                />
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

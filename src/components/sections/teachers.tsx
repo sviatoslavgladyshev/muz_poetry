@@ -26,12 +26,12 @@ export async function Teachers({ locale }: { locale: AppLocale }) {
           </p>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mx-auto mt-3 max-w-2xl text-center font-display text-3xl italic text-primary sm:text-4xl md:text-5xl">
+          <h2 className="mx-auto mt-3 max-w-2xl text-center font-display text-3xl text-primary sm:text-4xl md:text-5xl">
             {t("heading")}
           </h2>
         </Reveal>
         <Reveal delay={140}>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-base leading-relaxed text-foreground/80">
+          <p className="mx-auto mt-3 max-w-2xl text-left text-base leading-relaxed text-foreground/80">
             {teachersIntro[locale]}
           </p>
         </Reveal>
@@ -68,46 +68,81 @@ function TeacherCard({
   routeLabel: string;
   credentialsLabel: string;
 }) {
+  const initials = teacher.name
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2);
+
   return (
     <Card className="flex h-full flex-col gap-0 rounded-[8px] border border-border bg-card px-5 py-6 shadow-sm ring-0 transition-shadow hover:shadow-lg">
-      <div className="relative mx-auto size-28 shrink-0 md:size-32">
-        <Image
-          src={publicAssetPath(teacher.photo)}
-          alt={teacher.name}
-          fill
-          className="rounded-full border border-leaf/25 object-cover shadow-sm"
-        />
+      <div className="relative mx-auto size-24 shrink-0 md:size-28">
+        {teacher.photo ? (
+          <Image
+            src={publicAssetPath(teacher.photo)}
+            alt={teacher.name}
+            fill
+            className="rounded-full border border-leaf/25 object-cover shadow-sm"
+            style={{ objectPosition: teacher.photoPosition ?? "center 28%" }}
+          />
+        ) : (
+          <div
+            aria-label={`Фото ${teacher.name} пока не добавлено`}
+            className="flex size-full items-center justify-center rounded-full border border-leaf/25 bg-secondary font-display text-2xl text-primary shadow-sm"
+          >
+            {initials}
+          </div>
+        )}
       </div>
 
       <div className="mt-4 text-center">
-        <h3 className="font-display text-xl italic text-primary">{teacher.name}</h3>
-        <p className="mt-1 text-sm text-foreground/65">{teacher.role}</p>
+        <h3 className="font-display text-xl text-primary">{teacher.name}</h3>
+        <p className="mt-1 flex min-h-10 items-start justify-center text-sm text-foreground/65">
+          {teacher.role}
+        </p>
       </div>
 
       <CardContent className="mt-4 flex flex-1 flex-col gap-2.5 p-0">
-        <div className="flex gap-2 text-sm leading-snug text-foreground/75">
-          <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
-          <p>
-            <span className="font-semibold text-foreground">{credentialsLabel} </span>
-            {teacher.credentials}
-          </p>
-        </div>
+        {teacher.credentials && (
+          <div className="flex gap-2 text-sm leading-snug text-foreground/75">
+            <GraduationCap className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+            <p>
+              <span className="font-semibold text-foreground">{credentialsLabel} </span>
+              {teacher.credentials}
+            </p>
+          </div>
+        )}
 
-        <div className="flex gap-2 text-sm leading-snug text-foreground/75">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
-          <p>
-            <span className="font-semibold text-foreground">{superpowerLabel} </span>
-            {teacher.superpower}
-          </p>
-        </div>
+        {teacher.superpower && (
+          <div className="flex gap-2 text-sm leading-snug text-foreground/75">
+            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+            <p>
+              <span className="font-semibold text-foreground">{superpowerLabel} </span>
+              {teacher.superpower}
+            </p>
+          </div>
+        )}
 
-        <div className="mt-auto flex gap-2 pt-1 text-sm leading-snug text-foreground/75">
-          <Compass className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
-          <p>
-            <span className="font-semibold text-foreground">{routeLabel} </span>
-            {teacher.route}
-          </p>
-        </div>
+        {teacher.route && (
+          <div className="flex gap-2 text-sm leading-snug text-foreground/75">
+            <Compass className="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+            <p>
+              {routeLabel && (
+                <span className="font-semibold text-foreground">{routeLabel} </span>
+              )}
+              {teacher.route.startsWith("Любимая культурная программа") ? (
+                <>
+                  <strong className="font-semibold text-foreground">
+                    Любимая культурная программа
+                  </strong>
+                  {teacher.route.slice("Любимая культурная программа".length)}
+                </>
+              ) : (
+                teacher.route
+              )}
+            </p>
+          </div>
+        )}
       </CardContent>
     </Card>
   );
@@ -119,7 +154,7 @@ function EmptySlot({ label, hint }: { label: string; hint: string }) {
       <div className="mb-3 flex size-14 items-center justify-center rounded-full border border-dashed border-leaf/35 bg-primary/5">
         <Sparkles className="h-5 w-5 text-primary" />
       </div>
-      <p className="font-display text-lg italic text-primary">{label}</p>
+      <p className="font-display text-lg text-primary">{label}</p>
       <p className="mt-1.5 max-w-[16rem] text-sm text-foreground/60">{hint}</p>
     </Card>
   );

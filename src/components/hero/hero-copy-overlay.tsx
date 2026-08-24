@@ -45,40 +45,19 @@ export function HeroCopyOverlay({ copy }: { copy: DoorHeroCopy }) {
           transform: "translate3d(0, var(--hero-lead-y, 0px), 0)",
         }}
       >
-        {/* Soft dark veil so cream type stays readable on the facade. */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 rounded-2xl bg-[radial-gradient(ellipse_at_center,rgba(18,6,9,0.72)_0%,rgba(18,6,9,0.45)_55%,transparent_78%)]"
-        />
-
-        <div className="flex w-full items-center justify-center gap-3 sm:gap-4">
-          <span className="h-px w-7 bg-leaf sm:w-12" aria-hidden="true" />
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-leaf drop-shadow-[0_1px_10px_rgba(0,0,0,0.85)] sm:text-sm">
-            {copy.eyebrow}
-          </p>
-          <span className="h-px w-7 bg-leaf sm:w-12" aria-hidden="true" />
-        </div>
-
-        <p className="mt-6 font-display text-xl leading-tight text-candle drop-shadow-[0_2px_16px_rgba(0,0,0,0.9)] sm:text-2xl md:text-[1.75rem]">
-          {copy.brandDescriptor}
-        </p>
-
-        <h1 className="mt-2 font-display text-5xl leading-none text-candle drop-shadow-[0_3px_28px_rgba(0,0,0,0.95)] sm:text-6xl md:text-7xl">
+        <h1 className="font-display text-5xl leading-none text-candle [text-shadow:0_3px_4px_rgba(0,0,0,0.98),0_10px_30px_rgba(0,0,0,0.92)] sm:text-6xl md:text-7xl">
           {copy.brandName}
         </h1>
 
-        <span className="mt-6 h-px w-14 bg-leaf" aria-hidden="true" />
-
-        <p className="mt-5 max-w-md text-base leading-relaxed text-candle drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:max-w-lg sm:text-lg">
-          {copy.subtitle}
+        <p className="mt-4 font-display text-xl leading-tight text-candle [text-shadow:0_2px_3px_rgba(0,0,0,0.95),0_8px_24px_rgba(0,0,0,0.9)] sm:text-2xl md:text-[1.75rem]">
+          {copy.brandDescriptor}
         </p>
 
-        <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center gap-2 sm:flex-row">
           <Button
             render={<a href="#kontakty" onClick={jumpTo("kontakty")} />}
             nativeButton={false}
-            size="lg"
-            className="bg-primary px-5 text-primary-foreground shadow-[0_8px_24px_-8px_rgba(0,0,0,0.65)] hover:bg-primary/90"
+            className="h-9 gap-2 bg-candle px-4 font-semibold text-primary shadow-[0_7px_22px_-7px_rgba(0,0,0,0.8)] hover:bg-candle/90 hover:text-primary"
           >
             <CalendarPlus />
             {copy.ctaTrial}
@@ -86,9 +65,8 @@ export function HeroCopyOverlay({ copy }: { copy: DoorHeroCopy }) {
           <Button
             render={<a href="#afisha" onClick={jumpTo("afisha")} />}
             nativeButton={false}
-            size="lg"
             variant="ghost"
-            className="px-5 text-candle hover:bg-candle/15 hover:text-candle"
+            className="h-9 gap-2 border-[0.5px] border-candle/40 bg-primary/60 px-4 text-candle shadow-[0_7px_20px_-9px_rgba(0,0,0,0.8)] backdrop-blur-[2px] hover:bg-primary/75 hover:text-candle"
           >
             {copy.ctaAfisha}
             <ArrowRight />

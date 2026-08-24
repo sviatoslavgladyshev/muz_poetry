@@ -50,7 +50,7 @@ export async function Contacts({ locale }: { locale: AppLocale }) {
           </p>
         </Reveal>
         <Reveal delay={80}>
-          <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl italic sm:text-4xl md:text-5xl">
+          <h2 className="mx-auto mt-4 max-w-2xl text-center font-display text-3xl sm:text-4xl md:text-5xl">
             {t("heading")}
           </h2>
         </Reveal>
