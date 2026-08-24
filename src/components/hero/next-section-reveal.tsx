@@ -101,7 +101,7 @@ function NextSectionBody({
             onPointerCancel={() => {
               interactionRef.current = false;
             }}
-            className="mt-5 mb-4 grid w-full max-w-6xl snap-x snap-mandatory grid-flow-col auto-cols-[min(82vw,300px)] touch-pan-x touch-pan-y items-start gap-3 overflow-x-auto overscroll-x-contain px-0.5 pb-6 text-left [scrollbar-width:none] md:mt-7 md:mb-6 md:auto-cols-[minmax(280px,46vw)] md:gap-4 md:pb-8 xl:grid-flow-row xl:grid-cols-4 xl:auto-cols-auto xl:items-stretch xl:overflow-visible [&::-webkit-scrollbar]:hidden"
+            className="mt-5 mb-4 grid w-full max-w-6xl snap-x snap-mandatory grid-flow-col auto-cols-[100%] touch-pan-x touch-pan-y items-start gap-3 overflow-x-auto overscroll-x-contain pb-6 text-left [scrollbar-width:none] md:mt-7 md:mb-6 md:auto-cols-[calc(50%_-_0.5rem)] md:gap-4 md:pb-8 xl:grid-flow-row xl:grid-cols-4 xl:auto-cols-auto xl:items-stretch xl:overflow-visible [&::-webkit-scrollbar]:hidden"
           >
             {copy.highlights.map((highlight) => {
               const Icon = highlightIcons[highlight.icon];
